@@ -49,12 +49,13 @@ const projects = [
     platform: 'Android · iOS',
     symbol: 'VIRBHUMI',
     art: 'linear-gradient(135deg,#174b69,#b8793f 55%,#28385c)',
-    thumb: '',
+    thumb: 'projects/virbhumi-1.jpg',
     video: 'https://www.youtube.com/watch?v=YpfmshDEIAI',
     screenshots: [
-      // Save screenshots in projects/ folder and list them here:
-      // 'projects/virbhumi-1.jpg',
-      // 'projects/virbhumi-2.jpg'
+      'projects/virbhumi-1.jpg',
+      'projects/virbhumi-2.jpg',
+      'projects/virbhumi-3.jpg',
+      'projects/virbhumi-4.jpg'
     ],
     summary: 'Collectible card and strategy game with deck-building and competitive mechanics.',
     role: [
@@ -75,12 +76,12 @@ const projects = [
     platform: 'Android',
     symbol: 'GATI LITE',
     art: 'linear-gradient(135deg,#167d82,#6cbf75 55%,#e0b84b)',
-    thumb: '',
+    thumb: 'projects/gati-lite-1.jpg',
     video: 'https://www.youtube.com/watch?v=TgVXztpIi3A&t=2s',
     screenshots: [
-      // Save screenshots in projects/ folder and list them here:
-      // 'projects/gati-lite-1.jpg',
-      // 'projects/gati-lite-2.jpg'
+      'projects/gati-lite-1.jpg',
+      'projects/gati-lite-2.jpg',
+      'projects/gati-lite-3.jpg'
     ],
     summary: 'Fast-paced gameplay and competitive match experience optimized for smooth mobile performance.',
     role: [
@@ -101,11 +102,13 @@ const projects = [
     platform: 'Steam VR',
     symbol: 'SOLARIGHT',
     art: 'linear-gradient(135deg,#251e78,#7a4de0 55%,#182d61)',
-    thumb: '',
+    thumb: 'projects/solaright-1.jpg',
     video: '',
     screenshots: [
-      // 'projects/solaright-1.jpg',
-      // 'projects/solaright-2.jpg'
+      'projects/solaright-1.jpg',
+      'projects/solaright-2.jpg',
+      'projects/solaright-3.jpg',
+      'projects/solaright-4.jpg'
     ],
     summary: 'Immersive VR game with custom interaction systems and frame-rate tuning.',
     role: [
@@ -124,11 +127,13 @@ const projects = [
     platform: 'Steam VR',
     symbol: 'VR SNOW BALL',
     art: 'linear-gradient(135deg,#244d7b,#6fa3c7 55%,#273c5e)',
-    thumb: '',
-    video: '',
+    thumb: 'projects/vr-snow-ball-1.jpg',
+    video: 'https://store.steampowered.com/app/574190/VR_Snowballs/',
     screenshots: [
-      // 'projects/vr-snow-ball-1.jpg',
-      // 'projects/vr-snow-ball-2.jpg'
+      'projects/vr-snow-ball-1.jpg',
+      'projects/vr-snow-ball-2.jpg',
+      'projects/vr-snow-ball-3.jpg',
+      'projects/vr-snow-ball-4.jpg'
     ],
     summary: 'Fast-paced VR snow battle game with physics interactions and smooth frame pacing.',
     role: [
