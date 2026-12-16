@@ -31,10 +31,10 @@ projects.forEach(p => {
 
 function getYouTubeEmbedUrl(url) {
   if (!url) return '';
-  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:.*[?&]t=(\d+))?/);
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if (ytMatch) {
-    const startParam = ytMatch[2] ? `?start=${ytMatch[2]}&rel=0` : '?rel=0';
-    return `https://www.youtube.com/embed/${ytMatch[1]}${startParam}`;
+    // Autoplay from start (start=0) with mute=1 so modern browsers start playback immediately on modal open
+    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&start=0&rel=0&playsinline=1`;
   }
   return url;
 }
@@ -42,10 +42,10 @@ function getYouTubeEmbedUrl(url) {
 function getVideoEmbed(url, title = 'Gameplay video') {
   if (!url) return '';
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-    return `<video class="media-video" src="${url}" controls playsinline preload="metadata"></video>`;
+    return `<video class="media-video" src="${url}" controls autoplay muted playsinline preload="metadata"></video>`;
   }
   const embedSrc = getYouTubeEmbedUrl(url);
-  return `<iframe class="media-video" src="${embedSrc}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  return `<iframe class="media-video" src="${embedSrc}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 // LIGHTBOX STATE FOR PROJECT DETAILS SCREENSHOTS
@@ -88,62 +88,83 @@ function openProject(id) {
   if (!p) return;
   document.querySelector('#modalTitle').textContent = p.name;
 
-  // Support both single `p.video` string and optional `p.videos` array
-  const videoList = [];
-  if (p.video) videoList.push(p.video);
-  if (Array.isArray(p.videos)) {
-    p.videos.forEach(v => { if (v && !videoList.includes(v)) videoList.push(v); });
-  }
-
-  const videoSectionHTML = `
-    <div class="detail-media-block">
-      <div class="detail-section-head">
-        <h3>Gameplay Video</h3>
-        ${videoList.length ? `<a class="text-btn" href="${videoList[0]}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ''}
-      </div>
-      ${videoList.length
-        ? videoList.map((vUrl, idx) => `
-            <div class="video-frame">
-              ${getVideoEmbed(vUrl, `${p.name} gameplay video ${idx + 1}`)}
-            </div>`).join('')
-        : `<div class="empty-media">No YouTube video added yet. Set <code>video: 'https://www.youtube.com/watch?v=...'</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
-      }
-    </div>`;
-
-  // Screenshots section directly below YouTube video section
-  const validShots = Array.isArray(p.screenshots) ? p.screenshots.filter(Boolean) : [];
-  activeModalShots = validShots;
+  let mediaSectionsHTML = '';
+  activeModalShots = [];
   activeModalProjectName = p.name;
 
-  const screenshotsSectionHTML = `
-    <div class="detail-media-block">
-      <div class="detail-section-head">
-        <h3>Screenshots</h3>
-        ${validShots.length ? `<span class="shot-count">${validShots.length} image${validShots.length > 1 ? 's' : ''} · Click to expand</span>` : ''}
-      </div>
-      ${validShots.length
-        ? `<div class="gallery">${validShots.map((src, idx) => `
-            <button type="button" class="shot-tile" data-shot-idx="${idx}" aria-label="View ${p.name} screenshot ${idx + 1}">
-              <img src="${src}" alt="${p.name} screenshot ${idx + 1}" loading="lazy">
-              <span class="shot-zoom">⤢ View</span>
-            </button>`).join('')}</div>`
-        : `<div class="empty-media">No screenshots added yet. Place images in <code>projects/</code> and list them in <code>screenshots: [...]</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
-      }
-    </div>`;
+  if (p.hideMedia) {
+    // Clean highlights grid for projects without video/screenshots
+    if (Array.isArray(p.highlights) && p.highlights.length) {
+      mediaSectionsHTML = `
+        <div class="detail-media-block">
+          <div class="detail-section-head">
+            <h3>Key System Highlights</h3>
+          </div>
+          <div class="highlights-grid">
+            ${p.highlights.map(([label, desc]) => `
+              <div class="highlight-card">
+                <strong>${label}</strong>
+                <p>${desc}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+  } else {
+    const videoList = [];
+    if (p.video) videoList.push(p.video);
+    if (Array.isArray(p.videos)) {
+      p.videos.forEach(v => { if (v && !videoList.includes(v)) videoList.push(v); });
+    }
+
+    const videoSectionHTML = `
+      <div class="detail-media-block">
+        <div class="detail-section-head">
+          <h3>Gameplay Video</h3>
+          ${videoList.length ? `<a class="text-btn" href="${videoList[0]}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ''}
+        </div>
+        ${videoList.length
+          ? videoList.map((vUrl, idx) => `
+              <div class="video-frame">
+                ${getVideoEmbed(vUrl, `${p.name} gameplay video ${idx + 1}`)}
+              </div>`).join('')
+          : `<div class="empty-media">No YouTube video added yet. Set <code>video: 'https://www.youtube.com/watch?v=...'</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
+        }
+      </div>`;
+
+    const validShots = Array.isArray(p.screenshots) ? p.screenshots.filter(Boolean) : [];
+    activeModalShots = validShots;
+
+    const screenshotsSectionHTML = `
+      <div class="detail-media-block">
+        <div class="detail-section-head">
+          <h3>Screenshots</h3>
+          ${validShots.length ? `<span class="shot-count">${validShots.length} image${validShots.length > 1 ? 's' : ''} · Click to expand</span>` : ''}
+        </div>
+        ${validShots.length
+          ? `<div class="gallery">${validShots.map((src, idx) => `
+              <button type="button" class="shot-tile" data-shot-idx="${idx}" aria-label="View ${p.name} screenshot ${idx + 1}">
+                <img src="${src}" alt="${p.name} screenshot ${idx + 1}" loading="lazy">
+                <span class="shot-zoom">⤢ View</span>
+              </button>`).join('')}</div>`
+          : `<div class="empty-media">No screenshots added yet. Place images in <code>projects/</code> and list them in <code>screenshots: [...]</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
+        }
+      </div>`;
+
+    mediaSectionsHTML = videoSectionHTML + screenshotsSectionHTML;
+  }
 
   const roleHTML = Array.isArray(p.role)
     ? `<ul>${p.role.map(item => `<li>${item}</li>`).join('')}</ul>`
     : `<p>${p.role}</p>`;
 
-  const links = p.links.length
+  const links = Array.isArray(p.links) && p.links.length
     ? p.links.map(([label, url]) => `<a class="btn ghost" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`).join('')
     : '';
 
   modalContent.innerHTML = `
-    <p><strong>${p.category}</strong> · ${p.platform}</p>
-    <p>${p.summary}</p>
-    ${videoSectionHTML}
-    ${screenshotsSectionHTML}
+    <p class="modal-meta-line"><strong>${p.category}</strong> · ${p.platform}</p>
+    <p class="modal-desc">${p.summary}</p>
+    ${mediaSectionsHTML}
     <h3>Role &amp; Contributions</h3>
     ${roleHTML}
     <h3>Technologies</h3>
@@ -152,12 +173,22 @@ function openProject(id) {
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  // Always reset modal scroll position to top when opening any project details page
+  modal.scrollTop = 0;
+  const modalBox = modal.querySelector('.modal-box');
+  if (modalBox) modalBox.scrollTop = 0;
+  requestAnimationFrame(() => { modal.scrollTop = 0; });
+
   history.replaceState(null, '', `#project/${p.id}`);
 }
 
 function closeProject() {
   closeLightbox();
   modal.classList.remove('open');
+  modal.scrollTop = 0;
+  // Clear modal content so playing YouTube iframe stops immediately on close
+  modalContent.innerHTML = '';
   document.body.style.overflow = '';
   if (location.hash.startsWith('#project/')) history.replaceState(null, '', '#projects');
 }

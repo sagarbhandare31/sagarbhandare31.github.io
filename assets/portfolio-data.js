@@ -16,25 +16,6 @@ const skills = [
 
 const projects = [
   {
-    id: 'virbhumi',
-    name: 'Virbhumi',
-    category: 'Card & Strategy',
-    platform: 'Android',
-    symbol: 'VIRBHUMI',
-    art: 'linear-gradient(135deg,#174b69,#b8793f 55%,#28385c)',
-    thumb: '',
-    video: '',
-    screenshots: [],
-    summary: 'Collectible card and strategy game with deck-building and competitive mechanics.',
-    role: [
-      'Architected modular card-battle state machine and deck-building mechanics in Unity and C#.',
-      'Implemented competitive match flow, card effect resolution, and responsive mobile UI.',
-      'Optimized runtime performance and asset loading for smooth gameplay.'
-    ],
-    tech: ['Unity', 'C#', 'Android'],
-    links: [['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.original']]
-  },
-  {
     id: 'secret-planner',
     name: 'Secret Planner: Merge & Seek',
     category: 'Merge & Hidden Object',
@@ -56,9 +37,35 @@ const projects = [
       'Built hidden-object seek scenes, venue makeover customization flows, and responsive portrait mobile UI.',
       'Optimized asset loading, animations, and runtime memory for smooth cross-device mobile performance.'
     ],
-    tech: ['Unity', 'C#', 'Merge Puzzle', 'Hidden Object', 'Mobile'],
+    tech: ['Unity', 'C#', 'Merge Puzzle', 'Hidden Object', 'Android', 'iOS'],
     links: [
       ['Gameplay Video', 'https://www.youtube.com/shorts/fz3EMWWGaYg']
+    ]
+  },
+  {
+    id: 'virbhumi',
+    name: 'Virbhumi',
+    category: 'Card & Strategy',
+    platform: 'Android · iOS',
+    symbol: 'VIRBHUMI',
+    art: 'linear-gradient(135deg,#174b69,#b8793f 55%,#28385c)',
+    thumb: '',
+    video: 'https://www.youtube.com/watch?v=YpfmshDEIAI',
+    screenshots: [
+      // Save screenshots in projects/ folder and list them here:
+      // 'projects/virbhumi-1.jpg',
+      // 'projects/virbhumi-2.jpg'
+    ],
+    summary: 'Collectible card and strategy game with deck-building and competitive mechanics.',
+    role: [
+      'Architected modular card-battle state machine and deck-building mechanics in Unity and C#.',
+      'Implemented competitive match flow, card effect resolution, and responsive mobile UI.',
+      'Optimized runtime performance and asset loading for smooth gameplay across Android and iOS.'
+    ],
+    tech: ['Unity', 'C#', 'Android', 'iOS'],
+    links: [
+      ['Gameplay Video', 'https://www.youtube.com/watch?v=YpfmshDEIAI'],
+      ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.original']
     ]
   },
   {
@@ -70,7 +77,11 @@ const projects = [
     art: 'linear-gradient(135deg,#167d82,#6cbf75 55%,#e0b84b)',
     thumb: '',
     video: 'https://www.youtube.com/watch?v=TgVXztpIi3A&t=2s',
-    screenshots: [],
+    screenshots: [
+      // Save screenshots in projects/ folder and list them here:
+      // 'projects/gati-lite-1.jpg',
+      // 'projects/gati-lite-2.jpg'
+    ],
     summary: 'Fast-paced gameplay and competitive match experience optimized for smooth mobile performance.',
     role: [
       'Architected core gameplay systems, match flow, and responsive UI states in Unity and C#.',
@@ -92,7 +103,10 @@ const projects = [
     art: 'linear-gradient(135deg,#251e78,#7a4de0 55%,#182d61)',
     thumb: '',
     video: '',
-    screenshots: [],
+    screenshots: [
+      // 'projects/solaright-1.jpg',
+      // 'projects/solaright-2.jpg'
+    ],
     summary: 'Immersive VR game with custom interaction systems and frame-rate tuning.',
     role: [
       'Developed immersive VR gameplay, spatial interaction mechanics, and world feedback.',
@@ -100,8 +114,7 @@ const projects = [
     ],
     tech: ['Unity', 'VR', 'Steam VR'],
     links: [
-      ['Steam Store', 'https://store.steampowered.com/app/615590/Solaright/'],
-      ['VR Snowballs (Steam)', 'https://store.steampowered.com/app/574190/VR_Snowballs/']
+      ['Steam Store', 'https://store.steampowered.com/app/615590/Solaright/']
     ]
   },
   {
@@ -113,14 +126,19 @@ const projects = [
     art: 'linear-gradient(135deg,#244d7b,#6fa3c7 55%,#273c5e)',
     thumb: '',
     video: '',
-    screenshots: [],
+    screenshots: [
+      // 'projects/vr-snow-ball-1.jpg',
+      // 'projects/vr-snow-ball-2.jpg'
+    ],
     summary: 'Fast-paced VR snow battle game with physics interactions and smooth frame pacing.',
     role: [
       'Implemented VR throwing/interaction mechanics and physics-driven gameplay.',
       'Optimized frame rates for a responsive Steam VR experience.'
     ],
     tech: ['Unity', 'VR', 'Steam VR'],
-    links: [['Steam Store', 'https://store.steampowered.com/app/574190/VR_Snowballs/']]
+    links: [
+      ['Steam Store', 'https://store.steampowered.com/app/574190/VR_Snowballs/']
+    ]
   },
   {
     id: 'leapbridge',
@@ -130,8 +148,12 @@ const projects = [
     symbol: 'LEAPBRIDGE',
     art: 'linear-gradient(135deg,#346d49,#d0a74d 55%,#2c4c63)',
     thumb: '',
-    video: '',
-    screenshots: [],
+    hideMedia: true,
+    highlights: [
+      ['Gameplay Loop', 'Interactive phonics & activity modules designed for young learners'],
+      ['UI & UX', 'Touch-friendly animations, audio cues & intuitive navigation'],
+      ['Optimization', 'Low-memory footprint tuned for entry-level Android tablets & phones']
+    ],
     summary: 'Interactive educational Unity game focused on learning workflows and smooth UX.',
     role: [
       'Built interactive educational gameplay loops and intuitive UI flows.',
@@ -144,36 +166,22 @@ const projects = [
     id: 'pokerfishes',
     name: 'PokerFishes',
     category: 'Casino Card',
-    platform: 'Android',
+    platform: 'Android · iOS',
     symbol: 'POKERFISHES',
     art: 'linear-gradient(135deg,#173b3a,#267b70 55%,#b59c4d)',
     thumb: '',
-    video: '',
-    screenshots: [],
+    hideMedia: true,
+    highlights: [
+      ['Networking', 'Real-time multiplayer table sync, turn timers & reconnection handling'],
+      ['Game Logic', 'Server-validated hand evaluation, pot splitting & betting states'],
+      ['Cross-Platform', 'Responsive portrait/landscape table UI shipped on Android & iOS']
+    ],
     summary: 'Multiplayer casino card game with real-time networking, game logic, and UI.',
     role: [
       'Developed real-time networking integration and multiplayer card game state logic.',
-      'Built responsive casino UI systems and gameplay feedback in Unity.'
+      'Built responsive casino UI systems and gameplay feedback in Unity across Android and iOS.'
     ],
-    tech: ['Unity', 'C#', 'Networking', 'UI'],
-    links: []
-  },
-  {
-    id: 'casual-arcade',
-    name: 'Casual & Arcade Suite',
-    category: 'Casual / Arcade',
-    platform: 'Android',
-    symbol: 'ARCADE SUITE',
-    art: 'linear-gradient(135deg,#533a83,#c35c91 55%,#e0a74f)',
-    thumb: '',
-    video: '',
-    screenshots: [],
-    summary: 'Fill Dots, Dahi Handi Knock Down, and Archery Master mobile arcade titles.',
-    role: [
-      'Developed core gameplay mechanics and physics interactions for casual and arcade titles.',
-      'Optimized mobile build performance and controls for Android.'
-    ],
-    tech: ['Unity', 'Gameplay', 'Physics', 'Android'],
+    tech: ['Unity', 'C#', 'Networking', 'UI', 'Android', 'iOS'],
     links: []
   }
 ];
