@@ -33,7 +33,6 @@ function getYouTubeEmbedUrl(url) {
   if (!url) return '';
   const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if (ytMatch) {
-    // Autoplay from start (start=0) with mute=1 so modern browsers start playback immediately on modal open
     return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&start=0&rel=0&playsinline=1`;
   }
   return url;
@@ -46,6 +45,14 @@ function getVideoEmbed(url, title = 'Gameplay video') {
   }
   const embedSrc = getYouTubeEmbedUrl(url);
   return `<iframe class="media-video" src="${embedSrc}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+function getStoreIcon(label) {
+  const l = label.toLowerCase();
+  if (l.includes('google play') || l.includes('play store')) return '▶';
+  if (l.includes('app store') || l.includes('ios')) return '';
+  if (l.includes('steam')) return '◈';
+  return '↗';
 }
 
 // LIGHTBOX STATE FOR PROJECT DETAILS SCREENSHOTS
@@ -82,18 +89,28 @@ if (lightbox) {
 
 const modal = document.querySelector('#projectModal');
 const modalContent = document.querySelector('#modalContent');
+const modalTopStores = document.querySelector('#modalTopStores');
 
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
   document.querySelector('#modalTitle').textContent = p.name;
+  document.querySelector('#modalMeta').textContent = `${p.category} · ${p.platform}`;
+
+  // Top Store Buttons (Google Play / App Store / Steam Store — excludes Gameplay Video button)
+  const storeLinks = Array.isArray(p.links)
+    ? p.links.filter(([label]) => !/gameplay\s*video/i.test(label))
+    : [];
+
+  modalTopStores.innerHTML = storeLinks.map(([label, url]) =>
+    `<a class="store-btn" href="${url}" target="_blank" rel="noopener"><span class="store-ico">${getStoreIcon(label)}</span>${label} ↗</a>`
+  ).join('');
 
   let mediaSectionsHTML = '';
   activeModalShots = [];
   activeModalProjectName = p.name;
 
   if (p.hideMedia) {
-    // Clean highlights grid for projects without video/screenshots
     if (Array.isArray(p.highlights) && p.highlights.length) {
       mediaSectionsHTML = `
         <div class="detail-media-block">
@@ -116,29 +133,29 @@ function openProject(id) {
       p.videos.forEach(v => { if (v && !videoList.includes(v)) videoList.push(v); });
     }
 
-    const videoSectionHTML = `
-      <div class="detail-media-block">
+    const validShots = Array.isArray(p.screenshots) ? p.screenshots.filter(Boolean) : [];
+    activeModalShots = validShots;
+
+    // Side-by-side 2-column stage so BOTH Gameplay Video and Full-Size Screenshots fit in one viewport without scrolling down
+    const videoColHTML = `
+      <div class="media-col video-col">
         <div class="detail-section-head">
           <h3>Gameplay Video</h3>
-          ${videoList.length ? `<a class="text-btn" href="${videoList[0]}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ''}
         </div>
         ${videoList.length
           ? videoList.map((vUrl, idx) => `
               <div class="video-frame">
                 ${getVideoEmbed(vUrl, `${p.name} gameplay video ${idx + 1}`)}
               </div>`).join('')
-          : `<div class="empty-media">No YouTube video added yet. Set <code>video: 'https://www.youtube.com/watch?v=...'</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
+          : `<div class="empty-media">No YouTube video available for <strong>${p.name}</strong> yet.</div>`
         }
       </div>`;
 
-    const validShots = Array.isArray(p.screenshots) ? p.screenshots.filter(Boolean) : [];
-    activeModalShots = validShots;
-
-    const screenshotsSectionHTML = `
-      <div class="detail-media-block">
+    const shotsColHTML = `
+      <div class="media-col shots-col">
         <div class="detail-section-head">
           <h3>Screenshots</h3>
-          ${validShots.length ? `<span class="shot-count">${validShots.length} image${validShots.length > 1 ? 's' : ''} · Click to expand</span>` : ''}
+          ${validShots.length ? `<span class="shot-count">${validShots.length} images · Click to expand</span>` : ''}
         </div>
         ${validShots.length
           ? `<div class="gallery">${validShots.map((src, idx) => `
@@ -146,35 +163,38 @@ function openProject(id) {
                 <img src="${src}" alt="${p.name} screenshot ${idx + 1}" loading="lazy">
                 <span class="shot-zoom">⤢ View</span>
               </button>`).join('')}</div>`
-          : `<div class="empty-media">No screenshots added yet. Place images in <code>projects/</code> and list them in <code>screenshots: [...]</code> for <strong>${p.name}</strong> in <code>assets/portfolio-data.js</code>.</div>`
+          : `<div class="empty-media">No screenshots added yet for <strong>${p.name}</strong>.</div>`
         }
       </div>`;
 
-    mediaSectionsHTML = videoSectionHTML + screenshotsSectionHTML;
+    mediaSectionsHTML = `
+      <div class="media-stage ${!videoList.length ? 'no-video' : ''}">
+        ${videoColHTML}
+        ${shotsColHTML}
+      </div>`;
   }
 
   const roleHTML = Array.isArray(p.role)
     ? `<ul>${p.role.map(item => `<li>${item}</li>`).join('')}</ul>`
     : `<p>${p.role}</p>`;
 
-  const links = Array.isArray(p.links) && p.links.length
-    ? p.links.map(([label, url]) => `<a class="btn ghost" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`).join('')
-    : '';
-
   modalContent.innerHTML = `
-    <p class="modal-meta-line"><strong>${p.category}</strong> · ${p.platform}</p>
     <p class="modal-desc">${p.summary}</p>
     ${mediaSectionsHTML}
-    <h3>Role &amp; Contributions</h3>
-    ${roleHTML}
-    <h3>Technologies</h3>
-    <div class="pill-row">${p.tech.map(t => `<span class="pill">${t}</span>`).join('')}</div>
-    ${links ? `<div class="modal-links">${links}</div>` : ''}`;
+    <div class="modal-bottom-grid">
+      <div>
+        <h3>Role &amp; Responsibilities</h3>
+        ${roleHTML}
+      </div>
+      <div>
+        <h3>Technologies</h3>
+        <div class="pill-row">${p.tech.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 
-  // Always reset modal scroll position to top when opening any project details page
   modal.scrollTop = 0;
   const modalBox = modal.querySelector('.modal-box');
   if (modalBox) modalBox.scrollTop = 0;
@@ -187,8 +207,8 @@ function closeProject() {
   closeLightbox();
   modal.classList.remove('open');
   modal.scrollTop = 0;
-  // Clear modal content so playing YouTube iframe stops immediately on close
   modalContent.innerHTML = '';
+  modalTopStores.innerHTML = '';
   document.body.style.overflow = '';
   if (location.hash.startsWith('#project/')) history.replaceState(null, '', '#projects');
 }

@@ -33,13 +33,17 @@ const projects = [
     ],
     summary: 'Story-driven merge puzzle and hidden-object venue renovation game where players craft orders, uncover hidden items, and transform spaces into dream venues.',
     role: [
-      'Architected core merge-board mechanics, order fulfillment loops, and chapter progression systems in Unity and C#.',
-      'Built hidden-object seek scenes, venue makeover customization flows, and responsive portrait mobile UI.',
-      'Optimized asset loading, animations, and runtime memory for smooth cross-device mobile performance.'
+      'Architected core merge-board mechanics, item generator chains, and order fulfillment loops in Unity and C#.',
+      'Built interactive hidden-object seek scenes with zoom/pan controls, hint systems, and target tracking.',
+      'Engineered chapter-based venue makeover flows, narrative progression states, and save-data persistence.',
+      'Designed responsive portrait mobile UI systems with smooth animations, particle feedback, and audio cues.',
+      'Optimized asset bundles, memory footprint, and frame pacing for smooth cross-device Android and iOS delivery.'
     ],
     tech: ['Unity', 'C#', 'Merge Puzzle', 'Hidden Object', 'Android', 'iOS'],
     links: [
-      ['Gameplay Video', 'https://www.youtube.com/shorts/fz3EMWWGaYg']
+      // Add Google Play / App Store links here when live:
+      // ['Google Play', 'https://play.google.com/store/apps/details?id=...'],
+      // ['App Store', 'https://apps.apple.com/app/...']
     ]
   },
   {
@@ -59,14 +63,16 @@ const projects = [
     ],
     summary: 'Collectible card and strategy game with deck-building and competitive mechanics.',
     role: [
-      'Architected modular card-battle state machine and deck-building mechanics in Unity and C#.',
-      'Implemented competitive match flow, card effect resolution, and responsive mobile UI.',
-      'Optimized runtime performance and asset loading for smooth gameplay across Android and iOS.'
+      'Architected a modular, deterministic card-battle state machine and turn-resolution engine in Unity and C#.',
+      'Implemented deck-building rules, card synergy validation, and data-driven ability configurations.',
+      'Built competitive match flow, progression milestones, and responsive cross-aspect mobile UI.',
+      'Integrated backend APIs for player inventory, matchmaking, and real-time match state synchronization.',
+      'Profiled and optimized draw calls, asset loading, and runtime memory across Android and iOS devices.'
     ],
     tech: ['Unity', 'C#', 'Android', 'iOS'],
     links: [
-      ['Gameplay Video', 'https://www.youtube.com/watch?v=YpfmshDEIAI'],
       ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.original']
+      // Add App Store link when available: ['App Store', 'https://apps.apple.com/app/...']
     ]
   },
   {
@@ -85,13 +91,13 @@ const projects = [
     ],
     summary: 'Fast-paced gameplay and competitive match experience optimized for smooth mobile performance.',
     role: [
-      'Architected core gameplay systems, match flow, and responsive UI states in Unity and C#.',
-      'Integrated gameplay video showcase, battle screens, and tournament/team progression flows.',
-      'Optimized runtime performance, memory usage, and frame pacing for smooth mobile play.'
+      'Architected core runner gameplay systems, obstacle spawning, and responsive player controls in Unity and C#.',
+      'Implemented real-time multiplayer match flow, leaderboard scoring, and tournament progression screens.',
+      'Engineered lightweight UI state management and HUD transitions for high-speed competitive sessions.',
+      'Optimized runtime garbage collection, object pooling, and frame pacing for low-to-mid-tier Android hardware.'
     ],
     tech: ['Unity', 'C#', 'Multiplayer', 'Optimization', 'Android'],
     links: [
-      ['Gameplay Video', 'https://www.youtube.com/watch?v=TgVXztpIi3A&t=2s'],
       ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.gatilite']
     ]
   },
@@ -112,8 +118,10 @@ const projects = [
     ],
     summary: 'Immersive VR game with custom interaction systems and frame-rate tuning.',
     role: [
-      'Developed immersive VR gameplay, spatial interaction mechanics, and world feedback.',
-      'Profiled and tuned VR rendering and performance for Steam VR.'
+      'Developed immersive 6DoF VR gameplay mechanics and intuitive motion-controller interaction systems.',
+      'Engineered spatial audio cues, diegetic world UI, and environmental feedback for VR comfort.',
+      'Implemented locomotion and comfort settings to minimize motion sickness during extended play sessions.',
+      'Profiled GPU/CPU bottlenecks and tuned VR stereo rendering to sustain locked Steam VR frame rates.'
     ],
     tech: ['Unity', 'VR', 'Steam VR'],
     links: [
@@ -128,7 +136,7 @@ const projects = [
     symbol: 'VR SNOW BALL',
     art: 'linear-gradient(135deg,#244d7b,#6fa3c7 55%,#273c5e)',
     thumb: 'projects/vr-snow-ball-1.jpg',
-    video: 'https://store.steampowered.com/app/574190/VR_Snowballs/',
+    video: '',
     screenshots: [
       'projects/vr-snow-ball-1.jpg',
       'projects/vr-snow-ball-2.jpg',
@@ -137,8 +145,10 @@ const projects = [
     ],
     summary: 'Fast-paced VR snow battle game with physics interactions and smooth frame pacing.',
     role: [
-      'Implemented VR throwing/interaction mechanics and physics-driven gameplay.',
-      'Optimized frame rates for a responsive Steam VR experience.'
+      'Implemented realistic VR snowball grabbing, velocity-assisted throwing, and physics collision mechanics.',
+      'Designed escalating wave-based AI targets, power-ups, and arcade scoring loops in Unity and C#.',
+      'Built tactile haptic controller feedback and dynamic snow impact particle effects.',
+      'Optimized physics timestep, draw calls, and stereo rendering for responsive Steam VR frame pacing.'
     ],
     tech: ['Unity', 'VR', 'Steam VR'],
     links: [
@@ -161,8 +171,10 @@ const projects = [
     ],
     summary: 'Interactive educational Unity game focused on learning workflows and smooth UX.',
     role: [
-      'Built interactive educational gameplay loops and intuitive UI flows.',
-      'Improved mobile performance and user experience across Android devices.'
+      'Built modular educational mini-game workflows and progressive curriculum activity loops in Unity.',
+      'Designed child-friendly touch interactions, voice-over synchronization, and visual reward animations.',
+      'Implemented offline progress tracking and structured lesson unlocking across learning stages.',
+      'Optimized texture compression and memory usage for smooth performance on entry-level Android tablets.'
     ],
     tech: ['Unity', 'Education', 'Android'],
     links: []
@@ -183,8 +195,10 @@ const projects = [
     ],
     summary: 'Multiplayer casino card game with real-time networking, game logic, and UI.',
     role: [
-      'Developed real-time networking integration and multiplayer card game state logic.',
-      'Built responsive casino UI systems and gameplay feedback in Unity across Android and iOS.'
+      'Developed real-time socket networking integration for multi-table synchronization, turn timers, and auto-reconnect.',
+      'Implemented client-side card dealing animations, betting state machines, and pot-distribution visualizations.',
+      'Built scalable, responsive casino table UI supporting multiple screen ratios across Android and iOS.',
+      'Integrated in-game wallet updates, chip animations, and anti-cheat state validation with backend services.'
     ],
     tech: ['Unity', 'C#', 'Networking', 'UI', 'Android', 'iOS'],
     links: []

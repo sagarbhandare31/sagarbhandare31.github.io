@@ -10,21 +10,37 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">✦</span><span>Sagar Bhandare</span></a><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="active">Home</a><a href="#about">About &amp; Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="resume/Sagar-Bhandare-Resume.pdf" download>Download Resume ↓</a></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">✦</span><span>Sagar Bhandare</span></a><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#about">About &amp; Skills</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="resume/Sagar-Bhandare-Resume.pdf" download>Download Resume ↓</a></div></header>
 <main>
-<!-- PAGE 1: HERO, ABOUT, SKILLS -->
+<!-- HERO -->
 <section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">Hello, I'm&nbsp; 👋</div><h1>Sagar <span class="gradient">Bhandare</span></h1><h2>Unity Technical Lead &nbsp;|&nbsp; Game Architecture &nbsp;|&nbsp; Real-Time 3D</h2><p>13+ years of experience in Unity 3D, C#, and scalable game systems. Specializing in multiplayer &amp; casino games, real-time networking, AR/VR, and cross-platform delivery across mobile and WebGL.</p><div class="actions"><a class="btn primary" href="#projects">▶ &nbsp;Featured Projects</a><a class="btn ghost" href="resume/Sagar-Bhandare-Resume.pdf" download>↓ &nbsp;Resume PDF</a><a class="btn" href="#contact">Contact →</a></div><div class="socials"><a href="https://www.linkedin.com/in/sagar-bhandare" target="_blank" rel="noopener">in&nbsp; linkedin.com/in/sagar-bhandare</a><a href="mailto:sagar.bhandare89@gmail.com">✉&nbsp; sagar.bhandare89@gmail.com</a></div></div></section>
 
-<section class="section" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">Overview &amp; Stack</div><h2>About &amp; Technical Expertise</h2></div><span class="sub">Engineering gameplay · Leading teams · Solving challenges</span></div><div class="about-copy"><p>Unity Technical Lead with 13+ years of experience building scalable game architectures, real-time multiplayer systems (APIs, sockets, GraphQL), UI frameworks, and immersive AR/VR applications. Proven track record leading teams, mentoring developers, and shipping cross-platform titles on Android, iOS, Steam VR, and WebGL.</p><div class="pill-row"><span class="pill">13+ Years Unity &amp; C#</span><span class="pill">Team Leadership</span><span class="pill">Multiplayer &amp; Casino Systems</span><span class="pill">AR / VR Development</span><span class="pill">Cross-Platform Delivery</span></div></div><div class="skills-grid" id="skillsGrid"></div></div></section>
-
-<!-- PAGE 2: PROJECTS & CONTACT -->
+<!-- SECTION 1: FEATURED PROJECTS (PROJECT-FIRST SEQUENCE) -->
 <section class="section" id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">Selected Work</div><h2>Featured Projects</h2></div><span class="sub">Click any project card for video, screenshots &amp; details →</span></div><div class="projects-grid" id="projectsGrid"></div></div></section>
 
+<!-- SECTION 2: ABOUT & TECHNICAL EXPERTISE -->
+<section class="section" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">Overview &amp; Stack</div><h2>About &amp; Technical Expertise</h2></div><span class="sub">Engineering gameplay · Leading teams · Solving challenges</span></div><div class="about-copy"><p>Unity Technical Lead with 13+ years of experience building scalable game architectures, real-time multiplayer systems (APIs, sockets, GraphQL), UI frameworks, and immersive AR/VR applications. Proven track record leading teams, mentoring developers, and shipping cross-platform titles on Android, iOS, Steam VR, and WebGL.</p><div class="pill-row"><span class="pill">13+ Years Unity &amp; C#</span><span class="pill">Team Leadership</span><span class="pill">Multiplayer &amp; Casino Systems</span><span class="pill">AR / VR Development</span><span class="pill">Cross-Platform Delivery</span></div></div><div class="skills-grid" id="skillsGrid"></div></div></section>
+
+<!-- SECTION 3: CONTACT -->
 <section class="section" id="contact"><div class="wrap"><div class="contact-panel"><div><div class="kicker">Let's Connect</div><h2>Get In Touch</h2><p>Open to leadership roles, collaborations, and game architecture discussions.</p><a class="btn primary" href="mailto:sagar.bhandare89@gmail.com">Contact Me →</a></div><div class="contact-items"><a class="contact-item" href="mailto:sagar.bhandare89@gmail.com"><b>✉</b> sagar.bhandare89@gmail.com</a><a class="contact-item" href="tel:+918087671443"><b>☎</b> +91 8087671443</a><a class="contact-item" href="https://www.linkedin.com/in/sagar-bhandare" target="_blank" rel="noopener"><b>in</b> linkedin.com/in/sagar-bhandare</a><div class="contact-item"><b>⌖</b> Pune, India</div></div></div></div></section>
 </main><footer class="footer"><div class="wrap"><span>© <span id="year"></span> Sagar Bhandare. All rights reserved.</span><span>Designed for games, built with purpose.</span></div></footer>
 
 <!-- PROJECT DETAILS MODAL -->
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><div><div class="kicker">Project Details</div><h2 id="modalTitle"></h2></div><button class="close" id="closeModal" aria-label="Close project details">×</button></div><div class="modal-content" id="modalContent"></div></div></div>
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-head-info">
+        <div class="kicker" id="modalMeta">Project Details</div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <div class="modal-head-right">
+        <div class="modal-top-stores" id="modalTopStores"></div>
+        <button class="close" id="closeModal" aria-label="Close project details">×</button>
+      </div>
+    </div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
 
 <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
 <div class="lightbox" id="screenshotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
