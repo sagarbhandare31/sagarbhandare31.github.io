@@ -39,12 +39,7 @@ const projects = [
       'Designed responsive portrait mobile UI systems with smooth animations, particle feedback, and audio cues.',
       'Optimized asset bundles, memory footprint, and frame pacing for smooth cross-device Android and iOS delivery.'
     ],
-    tech: ['Unity', 'C#', 'Merge Puzzle', 'Hidden Object', 'Android', 'iOS'],
-    links: [
-      // Add Google Play / App Store links here when live:
-      // ['Google Play', 'https://play.google.com/store/apps/details?id=...'],
-      // ['App Store', 'https://apps.apple.com/app/...']
-    ]
+    links: []
   },
   {
     id: 'virbhumi',
@@ -69,10 +64,9 @@ const projects = [
       'Integrated backend APIs for player inventory, matchmaking, and real-time match state synchronization.',
       'Profiled and optimized draw calls, asset loading, and runtime memory across Android and iOS devices.'
     ],
-    tech: ['Unity', 'C#', 'Android', 'iOS'],
     links: [
-      ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.original']
-      // Add App Store link when available: ['App Store', 'https://apps.apple.com/app/...']
+      ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.original'],
+      ['App Store', 'https://apps.apple.com/in/app/virbhumi/id6503603019']
     ]
   },
   {
@@ -96,10 +90,7 @@ const projects = [
       'Engineered lightweight UI state management and HUD transitions for high-speed competitive sessions.',
       'Optimized runtime garbage collection, object pooling, and frame pacing for low-to-mid-tier Android hardware.'
     ],
-    tech: ['Unity', 'C#', 'Multiplayer', 'Optimization', 'Android'],
-    links: [
-      ['Google Play', 'https://play.google.com/store/apps/details?id=com.virbhumi.gatilite']
-    ]
+    links: []
   },
   {
     id: 'solaright',
@@ -123,7 +114,6 @@ const projects = [
       'Implemented locomotion and comfort settings to minimize motion sickness during extended play sessions.',
       'Profiled GPU/CPU bottlenecks and tuned VR stereo rendering to sustain locked Steam VR frame rates.'
     ],
-    tech: ['Unity', 'VR', 'Steam VR'],
     links: [
       ['Steam Store', 'https://store.steampowered.com/app/615590/Solaright/']
     ]
@@ -150,7 +140,6 @@ const projects = [
       'Built tactile haptic controller feedback and dynamic snow impact particle effects.',
       'Optimized physics timestep, draw calls, and stereo rendering for responsive Steam VR frame pacing.'
     ],
-    tech: ['Unity', 'VR', 'Steam VR'],
     links: [
       ['Steam Store', 'https://store.steampowered.com/app/574190/VR_Snowballs/']
     ]
@@ -176,7 +165,6 @@ const projects = [
       'Implemented offline progress tracking and structured lesson unlocking across learning stages.',
       'Optimized texture compression and memory usage for smooth performance on entry-level Android tablets.'
     ],
-    tech: ['Unity', 'Education', 'Android'],
     links: []
   },
   {
@@ -200,7 +188,6 @@ const projects = [
       'Built scalable, responsive casino table UI supporting multiple screen ratios across Android and iOS.',
       'Integrated in-game wallet updates, chip animations, and anti-cheat state validation with backend services.'
     ],
-    tech: ['Unity', 'C#', 'Networking', 'UI', 'Android', 'iOS'],
     links: []
   }
 ];

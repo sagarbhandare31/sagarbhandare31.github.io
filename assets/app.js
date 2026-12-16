@@ -89,34 +89,32 @@ if (lightbox) {
 
 const modal = document.querySelector('#projectModal');
 const modalContent = document.querySelector('#modalContent');
-const modalTopStores = document.querySelector('#modalTopStores');
 
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
   document.querySelector('#modalTitle').textContent = p.name;
-  document.querySelector('#modalMeta').textContent = `${p.category} · ${p.platform}`;
 
-  // Top Store Buttons (Google Play / App Store / Steam Store — excludes Gameplay Video button)
+  // Store buttons (Google Play / App Store / Steam Store) placed prominently at top of details
   const storeLinks = Array.isArray(p.links)
     ? p.links.filter(([label]) => !/gameplay\s*video/i.test(label))
     : [];
 
-  modalTopStores.innerHTML = storeLinks.map(([label, url]) =>
-    `<a class="store-btn" href="${url}" target="_blank" rel="noopener"><span class="store-ico">${getStoreIcon(label)}</span>${label} ↗</a>`
-  ).join('');
+  const topStoresHTML = storeLinks.length
+    ? `<div class="modal-top-links">${storeLinks.map(([label, url]) =>
+        `<a class="store-btn" href="${url}" target="_blank" rel="noopener"><span class="store-ico">${getStoreIcon(label)}</span>${label} ↗</a>`
+      ).join('')}</div>`
+    : '';
 
-  let mediaSectionsHTML = '';
+  let mediaHTML = '';
   activeModalShots = [];
   activeModalProjectName = p.name;
 
   if (p.hideMedia) {
     if (Array.isArray(p.highlights) && p.highlights.length) {
-      mediaSectionsHTML = `
+      mediaHTML = `
         <div class="detail-media-block">
-          <div class="detail-section-head">
-            <h3>Key System Highlights</h3>
-          </div>
+          <h3>Key System Highlights</h3>
           <div class="highlights-grid">
             ${p.highlights.map(([label, desc]) => `
               <div class="highlight-card">
@@ -127,51 +125,36 @@ function openProject(id) {
         </div>`;
     }
   } else {
-    const videoList = [];
-    if (p.video) videoList.push(p.video);
-    if (Array.isArray(p.videos)) {
-      p.videos.forEach(v => { if (v && !videoList.includes(v)) videoList.push(v); });
-    }
-
+    const hasVideo = Boolean(p.video && p.video.trim());
     const validShots = Array.isArray(p.screenshots) ? p.screenshots.filter(Boolean) : [];
     activeModalShots = validShots;
 
-    // Side-by-side 2-column stage so BOTH Gameplay Video and Full-Size Screenshots fit in one viewport without scrolling down
-    const videoColHTML = `
-      <div class="media-col video-col">
-        <div class="detail-section-head">
-          <h3>Gameplay Video</h3>
-        </div>
-        ${videoList.length
-          ? videoList.map((vUrl, idx) => `
-              <div class="video-frame">
-                ${getVideoEmbed(vUrl, `${p.name} gameplay video ${idx + 1}`)}
-              </div>`).join('')
-          : `<div class="empty-media">No YouTube video available for <strong>${p.name}</strong> yet.</div>`
-        }
-      </div>`;
+    // Only render the Gameplay Video section when a video URL is actually available
+    const videoSectionHTML = hasVideo
+      ? `<div class="detail-media-block">
+           <h3>Gameplay Video</h3>
+           <div class="video-frame">
+             ${getVideoEmbed(p.video, `${p.name} gameplay video`)}
+           </div>
+         </div>`
+      : '';
 
-    const shotsColHTML = `
-      <div class="media-col shots-col">
-        <div class="detail-section-head">
-          <h3>Screenshots</h3>
-          ${validShots.length ? `<span class="shot-count">${validShots.length} images · Click to expand</span>` : ''}
-        </div>
-        ${validShots.length
-          ? `<div class="gallery">${validShots.map((src, idx) => `
-              <button type="button" class="shot-tile" data-shot-idx="${idx}" aria-label="View ${p.name} screenshot ${idx + 1}">
-                <img src="${src}" alt="${p.name} screenshot ${idx + 1}" loading="lazy">
-                <span class="shot-zoom">⤢ View</span>
-              </button>`).join('')}</div>`
-          : `<div class="empty-media">No screenshots added yet for <strong>${p.name}</strong>.</div>`
-        }
-      </div>`;
+    // Adjust screenshot layout when video is omitted (larger, balanced 2-column showcase grid)
+    const shotsSectionHTML = validShots.length
+      ? `<div class="detail-media-block">
+           <div class="detail-section-head">
+             <h3>Screenshots</h3>
+             <span class="shot-count">${validShots.length} images · Click to expand</span>
+           </div>
+           <div class="gallery ${hasVideo ? '' : 'gallery-expanded'}">${validShots.map((src, idx) => `
+             <button type="button" class="shot-tile" data-shot-idx="${idx}" aria-label="View ${p.name} screenshot ${idx + 1}">
+               <img src="${src}" alt="${p.name} screenshot ${idx + 1}" loading="lazy">
+               <span class="shot-zoom">⤢ View</span>
+             </button>`).join('')}</div>
+         </div>`
+      : '';
 
-    mediaSectionsHTML = `
-      <div class="media-stage ${!videoList.length ? 'no-video' : ''}">
-        ${videoColHTML}
-        ${shotsColHTML}
-      </div>`;
+    mediaHTML = videoSectionHTML + shotsSectionHTML;
   }
 
   const roleHTML = Array.isArray(p.role)
@@ -179,18 +162,14 @@ function openProject(id) {
     : `<p>${p.role}</p>`;
 
   modalContent.innerHTML = `
+    <div class="modal-top-bar">
+      <p class="modal-meta-line"><strong>${p.category}</strong> · ${p.platform}</p>
+      ${topStoresHTML}
+    </div>
     <p class="modal-desc">${p.summary}</p>
-    ${mediaSectionsHTML}
-    <div class="modal-bottom-grid">
-      <div>
-        <h3>Role &amp; Responsibilities</h3>
-        ${roleHTML}
-      </div>
-      <div>
-        <h3>Technologies</h3>
-        <div class="pill-row">${p.tech.map(t => `<span class="pill">${t}</span>`).join('')}</div>
-      </div>
-    </div>`;
+    ${mediaHTML}
+    <h3>Role &amp; Responsibilities</h3>
+    ${roleHTML}`;
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -208,7 +187,6 @@ function closeProject() {
   modal.classList.remove('open');
   modal.scrollTop = 0;
   modalContent.innerHTML = '';
-  modalTopStores.innerHTML = '';
   document.body.style.overflow = '';
   if (location.hash.startsWith('#project/')) history.replaceState(null, '', '#projects');
 }
