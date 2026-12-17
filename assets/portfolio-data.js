@@ -1,17 +1,17 @@
 // Editable portfolio data: add thumbnails, YouTube/MP4 videos, multiple screenshots, and role bullets for each project.
 const skills = [
-  ['Unity 3D', 'Game engine'],
-  ['C# & OOP', 'Architecture'],
-  ['Multiplayer', 'Photon · Sockets'],
-  ['GraphQL & APIs', 'Real-time data'],
-  ['AR / VR', 'Immersive XR'],
-  ['UI Frameworks', 'Responsive UI'],
-  ['Addressables', 'Asset Bundles'],
-  ['Platforms', 'Android · iOS · WebGL'],
+  ['Unity 3D', 'URP · HDRP · Core'],
+  ['C# & OOP', 'System Architecture'],
+  ['AI Dev Pipelines', 'Claude Code · Codex · Tools'],
+  ['LiveOps & Events', 'Remote Config · A/B · IAP'],
+  ['Multiplayer', 'Photon · Sockets · Sync'],
+  ['GraphQL & APIs', 'Real-time Backend'],
+  ['AR / VR', 'Immersive XR · Steam VR'],
+  ['UI Frameworks', 'Responsive Cross-Ratio'],
+  ['Addressables', 'Asset Bundles · DLC'],
   ['CI / CD', 'Jenkins · Cloud Build'],
-  ['Optimization', 'Profiling · Memory'],
-  ['Firebase', 'Analytics · IAP'],
-  ['Game Domains', 'Casual · Casino · PvP']
+  ['Optimization', 'Profiling · Memory · FPS'],
+  ['Platforms', 'Android · iOS · VR · WebGL']
 ];
 
 const projects = [
@@ -35,9 +35,9 @@ const projects = [
     role: [
       'Architected core merge-board mechanics, item generator chains, and order fulfillment loops in Unity and C#.',
       'Built interactive hidden-object seek scenes with zoom/pan controls, hint systems, and target tracking.',
-      'Engineered chapter-based venue makeover flows, narrative progression states, and save-data persistence.',
-      'Designed responsive portrait mobile UI systems with smooth animations, particle feedback, and audio cues.',
-      'Optimized asset bundles, memory footprint, and frame pacing for smooth cross-device Android and iOS delivery.'
+      'Engineered LiveOps event pipelines, remote-configurable chapter content, and save-data persistence.',
+      'Accelerated feature scaffolding, Unity Editor tooling, and automated code refactoring via Claude Code & Codex workflows.',
+      'Optimized Addressables bundles, memory footprint, and frame pacing for smooth cross-device Android and iOS delivery.'
     ],
     links: []
   },
@@ -60,7 +60,7 @@ const projects = [
     role: [
       'Architected a modular, deterministic card-battle state machine and turn-resolution engine in Unity and C#.',
       'Implemented deck-building rules, card synergy validation, and data-driven ability configurations.',
-      'Built competitive match flow, progression milestones, and responsive cross-aspect mobile UI.',
+      'Built LiveOps seasonal events, progression milestones, and responsive cross-aspect mobile UI.',
       'Integrated backend APIs for player inventory, matchmaking, and real-time match state synchronization.',
       'Profiled and optimized draw calls, asset loading, and runtime memory across Android and iOS devices.'
     ],
@@ -86,7 +86,7 @@ const projects = [
     summary: 'Fast-paced gameplay and competitive match experience optimized for smooth mobile performance.',
     role: [
       'Architected core runner gameplay systems, obstacle spawning, and responsive player controls in Unity and C#.',
-      'Implemented real-time multiplayer match flow, leaderboard scoring, and tournament progression screens.',
+      'Implemented real-time multiplayer match flow, leaderboard scoring, and LiveOps tournament progression screens.',
       'Engineered lightweight UI state management and HUD transitions for high-speed competitive sessions.',
       'Optimized runtime garbage collection, object pooling, and frame pacing for low-to-mid-tier Android hardware.'
     ],
@@ -179,14 +179,14 @@ const projects = [
     highlights: [
       ['Networking', 'Real-time multiplayer table sync, turn timers & reconnection handling'],
       ['Game Logic', 'Server-validated hand evaluation, pot splitting & betting states'],
-      ['Cross-Platform', 'Responsive portrait/landscape table UI shipped on Android & iOS']
+      ['LiveOps & Economy', 'Real-time wallet sync, table events, chip economy & anti-cheat validation']
     ],
     summary: 'Multiplayer casino card game with real-time networking, game logic, and UI.',
     role: [
       'Developed real-time socket networking integration for multi-table synchronization, turn timers, and auto-reconnect.',
       'Implemented client-side card dealing animations, betting state machines, and pot-distribution visualizations.',
       'Built scalable, responsive casino table UI supporting multiple screen ratios across Android and iOS.',
-      'Integrated in-game wallet updates, chip animations, and anti-cheat state validation with backend services.'
+      'Integrated LiveOps table events, in-game wallet updates, and anti-cheat state validation with backend services.'
     ],
     links: []
   }

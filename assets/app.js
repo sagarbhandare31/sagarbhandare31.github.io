@@ -2,7 +2,7 @@ const skillsGrid = document.querySelector('#skillsGrid');
 skills.forEach(([name, desc], i) => {
   const el = document.createElement('div');
   el.className = 'skill';
-  el.innerHTML = `<div class="ico">${['◈','⌘','⌬','⌁','◇','▤','▱','▣','↗','◉','◌','◎'][i]}</div><strong>${name}</strong><small>${desc}</small>`;
+  el.innerHTML = `<div class="ico">${['◈','⌘','⌬','⌁','◇','▤','▱','▣','↗','◉','◌','◎'][i]}</div><div class="skill-text"><strong>${name}</strong><small>${desc}</small></div>`;
   skillsGrid.append(el);
 });
 
